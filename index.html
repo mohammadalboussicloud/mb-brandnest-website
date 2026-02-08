@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MB.Brandnest - Where Brands Come to Life</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Formula';
+            src: url('https://fonts.cdnfonts.com/css/formula-condensed') format('woff2');
+            font-weight: 400 800;
+            font-display: swap;
+        }
+    </style>
+    <style>
+        :root {
+            --brand-blue: #0496FF;
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --mid-gray: #6b7280;
+            --blue-tint: #e8f4ff;
+        }
+
+```
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Formula', 'Space Grotesk', sans-serif;
+        color: var(--black);
+        background: var(--white);
+        line-height: 1.7;
+        overflow-x: hidden;
+    }
+
+    /* Smooth scroll */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Navigation */
+    nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        padding: 1.5rem 5%;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo-text {
+        font-family: 'Formula', 'Space Grotesk', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--black);
+        text-decoration: none;
+        letter-spacing: -0.5px;
+    }
+
+    .logo-text span {
+        color: var(--brand-blue);
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: var(--black);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: color 0.3s ease;
+        position: relative;
+    }
+
+    .nav-links a:hover {
+        color: var(--brand-blue);
+    }
+
+    .nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--brand-blue);
+        transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+        width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+        margin-top: 80px;
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5% 5%;
+        background: linear-gradient(135deg, var(--white) 0%, var(--blue-tint) 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(4, 150, 255, 0.08) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: float 20s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) translateX(0); }
+        50% { transform: translateY(-50px) translateX(50px); }
+    }
+
+    .hero-content {
+        max-width: 1200px;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hero h1 {
+        font-family: 'Formula', 'Space Grotesk', sans-serif;
+        font-size: clamp(3rem, 8vw, 6rem);
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        letter-spacing: -2px;
+    }
+
+    .hero h1 .brand-name {
+        color: var(--brand-blue);
+        display: block;
+        margin-bottom: 0.3rem;
+    }
+
+    .tagline {
+        font-size: clamp(1rem, 2vw, 1.4rem);
+        color: var(--mid-gray);
+        font-weight: 400;
+        max-width: 700px;
+        margin: 0 auto 3rem;
+        line-height: 1.8;
+        font-style: italic;
+    }
+
+    .cta-button {
+        display: inline-block;
+        padding: 1.2rem 3rem;
+        background: var(--brand-blue);
+        color: var(--white);
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1.05rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(4, 150, 255, 0.3);
+        cursor: pointer;
+        -webkit-tap-highlight-color: rgba(4, 150, 255, 0.3);
+        touch-action: manipulation;
+    }
+
+    .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(4, 150, 255, 0.4);
+    }
+
+    .cta-button:active {
+        transform: translateY(-1px);
+    }
+
+    /* Section Styling */
+    section {
+        padding: 100px 5%;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .section-title {
+        font-family: 'Formula', 'Space Grotesk', sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 700;
+        margin-bottom: 1rem;
+        letter-spacing: -1px;
+    }
+
+    .section-subtitle {
+        color: var(--mid-gray);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* Portfolio Grid */
+    .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2.5rem;
+        margin-top: 3rem;
+    }
+
+    .portfolio-item {
+        background: var(--light-gray);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        cursor: pointer;
+        position: relative;
+        aspect-ratio: 4/3;
+    }
+
+    .portfolio-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    }
+
+    .portfolio-image {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--blue-tint) 0%, var(--light-gray) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Formula', 'Space Grotesk', sans-serif;
+        font-size: 1.5rem;
+        color: var(--mid-gray);
+        transition: all 0.4s ease;
+    }
+
+    .portfolio-item:hover .portfolio-image {
+        transform: scale(1.05);
+    }
+
+    .portfolio-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        padding: 2rem;
+        transform: translateY(100%);
+        transition: transform 0.4s ease;
+    }
+
+    .portfolio-item:hover .portfolio-overlay {
+        transform: translateY(0);
+    }
+
+    .portfolio-overlay h3 {
+        color: var(--white);
+        font-family: 'Formula', 'Space Grotesk', sans-serif;
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .portfolio-overlay p {
+        color: rgba(255,255,255,0.8);
+        font-size: 0.9rem;
+    }
+
+    /* Services/Pricing Cards */
+    .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2.5rem;
+        margin-top: 3rem;
+    }
+
+    .pricing-card {
+        background: var(--white);
+        border: 2px solid var(--light-gray);
+        border-radius: 25px;
+        padding: 3rem 2.5rem;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .pricing-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: var(--brand-blue);
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+    }
+
+    .pricing-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .pricing-card:hover {
+        border-color: var(--brand-blue);
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(4, 150, 255, 0.15);
+    }
+
+    .pricing-card.featured {
+        background: var(--brand-blue);
+        border-color: var(--brand-blue);
+        color: var(--white);
+        transform: scale(1.05);
+    }
+
+    .pricing-card.featured .package-name,
+    .pricing-card.featured .package-price,
+    .pricing-card.featured .feature-item {
+        color: var(--white);
+    }
+
+    .package-name {
+        font-family: 'Formula', 'Space Grotesk', sans-serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--black);
+    }
+
+    .package-price {
+        font-family: 'Formula', 'Space Grotesk', sans-serif;
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--brand-blue);
+        margin-bottom: 2rem;
+    }
+
+    .pricing-card.featured .package-price {
+        color: var(--white);
+    }
+
+    .package-price span {
+        font-size: 1.2rem;
+        font-weight: 500;
+    }
+
+    .features-list {
+        list-style: none;
+        margin-bottom: 2rem;
+    }
+
+    .feature-item {
+        padding: 0.8rem 0;
+        color: var(--black);
+        font-size: 0.95rem;
+        position: relative;
+        padding-left: 1.8rem;
+    }
+
+    .feature-item::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--brand-blue);
+        font-weight: 700;
+    }
+
+    .pricing-card.featured .feature-item::before {
+        color: var(--white);
+    }
+
+    .package-button {
+        display: block;
+        width: 100%;
+        padding: 1rem;
+        background: var(--brand-blue);
+        color: var(--white);
+        text-align: center;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: 2px solid var(--brand-blue);
+        cursor: pointer;
+        -webkit-tap-highlight-color: rgba(4, 150, 255, 0.3);
+        touch-action: manipulation;
+    }
+
+    .package-button:hover {
+        background: transparent;
+        color: var(--brand-blue);
+    }
+
+    .package-button:active {
+        transform: scale(0.98);
+    }
+
+    .pricing-card.featured .package-button {
+        background: var(--white);
+        color: var(--brand-blue);
+        border-color: var(--white);
+    }
+
+    .pricing-card.featured .package-button:hover {
+        background: transparent;
+        color: var(--white);
+    }
+
+    /* About Section */
+    .about-content {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .about-content p {
+        font-size: 1.15rem;
+        line-height: 2;
+        color: var(--mid-gray);
+        margin-bottom: 1.5rem;
+    }
+
+    /* Contact Form */
+    .contact-section {
+        background: var(--light-gray);
+        border-radius: 30px;
+        padding: 5rem 3rem;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    label {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--black);
+        font-size: 0.95rem;
+    }
+
+    input, select, textarea {
+        padding: 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        font-family: 'Formula', 'Space Grotesk', sans-serif;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: var(--white);
+    }
+
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: var(--brand-blue);
+        box-shadow: 0 0 0 3px rgba(4, 150, 255, 0.1);
+    }
+
+    textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    .submit-button {
+        padding: 1.2rem 3rem;
+        background: var(--brand-blue);
+        color: var(--white);
+        border: none;
+        border-radius: 50px;
+        font-family: 'Formula', 'Space Grotesk', sans-serif;
+        font-weight: 600;
+        font-size: 1.05rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(4, 150, 255, 0.3);
+        -webkit-tap-highlight-color: rgba(4, 150, 255, 0.3);
+        touch-action: manipulation;
+    }
+
+    .submit-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(4, 150, 255, 0.4);
+    }
+
+    .submit-button:active {
+        transform: translateY(-1px);
+    }
+
+    /* Footer */
+    footer {
+        background: var(--black);
+        color: var(--white);
+        padding: 4rem 5%;
+        text-align: center;
+    }
+
+    .footer-content {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        margin-bottom: 2rem;
+    }
+
+    .social-links a {
+        color: var(--white);
+        text-decoration: none;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+        color: var(--brand-blue);
+        transform: translateY(-3px);
+    }
+
+    .contact-info {
+        margin-bottom: 2rem;
+        color: rgba(255,255,255,0.7);
+    }
+
+    .contact-info a {
+        color: var(--brand-blue);
+        text-decoration: none;
+    }
+
+    .contact-info a:hover {
+        text-decoration: underline;
+    }
+
+    .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #25D366;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        z-index: 999;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        animation: pulse 2s infinite;
+        -webkit-tap-highlight-color: rgba(37, 211, 102, 0.3);
+        touch-action: manipulation;
+    }
+
+    @keyframes pulse {
+        0%, 100% { box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); }
+        50% { box-shadow: 0 10px 40px rgba(37, 211, 102, 0.6); }
+    }
+
+    .whatsapp-float:hover {
+        transform: scale(1.1);
+    }
+
+    .whatsapp-float svg {
+        width: 35px;
+        height: 35px;
+        fill: white;
+    }
+
+    /* Success Message */
+    .success-message {
+        display: none;
+        background: #10b981;
+        color: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        text-align: center;
+        margin-top: 1rem;
+        animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Mobile Menu */
+    .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.8rem;
+        cursor: pointer;
+        color: var(--black);
+        padding: 0.5rem;
+        z-index: 1001;
+        -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+        touch-action: manipulation;
+    }
+
+    /* Improve touch targets on mobile */
+    @media (max-width: 768px) {
+        a, button {
+            -webkit-tap-highlight-color: rgba(4, 150, 255, 0.2);
+            touch-action: manipulation;
+        }
+        
+        .nav-links {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            flex-direction: column;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            gap: 1rem;
+            z-index: 999;
+        }
+
+        .nav-links.active {
+            display: flex !important;
+        }
+
+        .nav-links li {
+            width: 100%;
+            text-align: center;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 1.2rem;
+            font-size: 1.1rem;
+            min-height: 44px;
+        }
+
+        .mobile-menu-btn {
+            display: block;
+            min-width: 44px;
+            min-height: 44px;
+        }
+        
+        .cta-button, .package-button, .submit-button {
+            min-height: 48px;
+            padding: 1.2rem 2rem;
+            touch-action: manipulation;
+        }
+
+        .portfolio-grid, .pricing-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .pricing-card.featured {
+            transform: scale(1);
+        }
+
+        .whatsapp-float {
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+        }
+
+        .whatsapp-float svg {
+            width: 28px;
+            height: 28px;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo-text">MB.<span>Brandnest</span></a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+```
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>
+            <span class="brand-name">MB.Brandnest</span>
+            Elevate Your Brand
+        </h1>
+        <p class="tagline">Where brands come to life, identities are crafted and purpose is discovered</p>
+        <a href="#contact" class="cta-button">Start Your Project</a>
+    </div>
+</section>
+
+<!-- Portfolio Section -->
+<section id="portfolio">
+    <div class="section-header">
+        <h2 class="section-title">Our Work</h2>
+        <p class="section-subtitle">Every brand has a story. Here are some we've helped tell.</p>
+    </div>
+    <div class="portfolio-grid">
+        <div class="portfolio-item">
+            <div class="portfolio-image">Logo Project 1</div>
+            <div class="portfolio-overlay">
+                <h3>Brand Identity</h3>
+                <p>Restaurant Chain</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="portfolio-image">Logo Project 2</div>
+            <div class="portfolio-overlay">
+                <h3>Logo Design</h3>
+                <p>Tech Startup</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="portfolio-image">Logo Project 3</div>
+            <div class="portfolio-overlay">
+                <h3>Full Branding</h3>
+                <p>Retail Business</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="portfolio-image">Logo Project 4</div>
+            <div class="portfolio-overlay">
+                <h3>Brand Refresh</h3>
+                <p>Professional Services</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="portfolio-image">Logo Project 5</div>
+            <div class="portfolio-overlay">
+                <h3>Social Media Kit</h3>
+                <p>E-commerce Brand</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="portfolio-image">Logo Project 6</div>
+            <div class="portfolio-overlay">
+                <h3>Print Design</h3>
+                <p>Hospitality Group</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services/Pricing Section -->
+<section id="services">
+    <div class="section-header">
+        <h2 class="section-title">Our Packages</h2>
+        <p class="section-subtitle">Choose the perfect package for your brand journey</p>
+    </div>
+    <div class="pricing-grid">
+        <!-- Starter Package -->
+        <div class="pricing-card">
+            <h3 class="package-name">Starter</h3>
+            <div class="package-price">$180</div>
+            <ul class="features-list">
+                <li class="feature-item">Logo design (3 concepts)</li>
+                <li class="feature-item">2 rounds of revisions</li>
+                <li class="feature-item">Final files (PNG, JPG, PDF)</li>
+                <li class="feature-item">5-7 day delivery</li>
+            </ul>
+            <a href="#contact" class="package-button">Get Started</a>
+        </div>
+
+        <!-- Professional Package (Featured) -->
+        <div class="pricing-card featured">
+            <h3 class="package-name">Professional</h3>
+            <div class="package-price">$400</div>
+            <ul class="features-list">
+                <li class="feature-item">Everything in Starter</li>
+                <li class="feature-item">Brand colors + typography</li>
+                <li class="feature-item">Simple brand guide</li>
+                <li class="feature-item">Social media kit</li>
+                <li class="feature-item">Business card design</li>
+                <li class="feature-item">7-10 day delivery</li>
+            </ul>
+            <a href="#contact" class="package-button">Most Popular</a>
+        </div>
+
+        <!-- Enterprise Package -->
+        <div class="pricing-card">
+            <h3 class="package-name">Enterprise</h3>
+            <div class="package-price">$750</div>
+            <ul class="features-list">
+                <li class="feature-item">Everything in Professional</li>
+                <li class="feature-item">Full brand guidelines</li>
+                <li class="feature-item">Letterhead + email signature</li>
+                <li class="feature-item">Social media templates (5-10 posts)</li>
+                <li class="feature-item">Print materials</li>
+                <li class="feature-item">10-14 day delivery</li>
+            </ul>
+            <a href="#contact" class="package-button">Go Premium</a>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+    <div class="section-header">
+        <h2 class="section-title">About MB.Brandnest</h2>
+    </div>
+    <div class="about-content">
+        <p>
+            With a passion for design and a deep understanding of branding, MB.Brandnest specializes in creating visual identities that resonate with your audience and elevate your business.
+        </p>
+        <p>
+            From restaurants to tech startups, we bring a unique perspective shaped by international experience and a commitment to understanding what makes each brand special. Every project is an opportunity to craft something memorable.
+        </p>
+        <p>
+            Based in Zambia with a global perspective, we combine creativity with strategic thinking to deliver brands that don't just look good—they tell your story.
+        </p>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <div class="section-header">
+        <h2 class="section-title">Let's Create Together</h2>
+        <p class="section-subtitle">Ready to bring your brand to life? Fill out the form below and let's get started.</p>
+    </div>
+    <div class="contact-section">
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="service">Service Needed *</label>
+                    <select id="service" name="service" required>
+                        <option value="">Select a package...</option>
+                        <option value="starter">Starter Package - $180</option>
+                        <option value="professional">Professional Package - $400</option>
+                        <option value="enterprise">Enterprise Package - $750</option>
+                        <option value="custom">Custom Quote</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label for="business">Business Name</label>
+                    <input type="text" id="business" name="business">
+                </div>
+                <div class="form-group full-width">
+                    <label for="industry">Industry/Business Type</label>
+                    <input type="text" id="industry" name="industry" placeholder="e.g., Restaurant, Tech, Retail...">
+                </div>
+                <div class="form-group full-width">
+                    <label for="message">Project Details *</label>
+                    <textarea id="message" name="message" required placeholder="Tell us about your vision, design preferences, timeline, or any specific requirements..."></textarea>
+                </div>
+            </div>
+            <button type="submit" class="submit-button">Send Request</button>
+            <div class="success-message" id="successMessage">
+                ✓ Thank you! Your request has been received. We'll get back to you within 24 hours.
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <h3 style="font-family: 'Formula', 'Space Grotesk', sans-serif; font-size: 2rem; margin-bottom: 1.5rem;">MB.Brandnest</h3>
+        <div class="social-links">
+            <a href="https://instagram.com/mb.brandnest" target="_blank" aria-label="Instagram">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="contact-info">
+            <p>Email: <a href="/cdn-cgi/l/email-protection#3b56591559495a555f555e484f7b5c565a525715585456"><span class="__cf_email__" data-cfemail="a0cdc28ec2d2c1cec4cec5d3d4e0c7cdc1c9cc8ec3cfcd">[email&#160;protected]</span></a></p>
+            <p>WhatsApp: <a href="https://wa.me/260766200999">+260 76 620 0999</a></p>
+        </div>
+        <p style="color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-top: 2rem;">
+            © 2026 MB.Brandnest. All rights reserved.
+        </p>
+    </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/260766200999?text=Hi!%20I'm%20interested%20in%20your%20branding%20services" class="whatsapp-float" target="_blank" aria-label="Contact us on WhatsApp">
+    <svg viewBox="0 0 32 32">
+        <path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 7.933-2.127c2.42 1.37 5.173 2.127 8.067 2.127 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.467c-2.482 0-4.908-0.646-7.07-1.87l-0.507-0.292-4.713 1.262 1.262-4.669-0.292-0.508c-1.207-2.100-1.847-4.507-1.847-6.987 0-7.51 6.11-13.62 13.62-13.62s13.62 6.11 13.62 13.62-6.11 13.62-13.62 13.62zM21.305 19.26c-0.346-0.174-2.049-1.007-2.366-1.123-0.316-0.117-0.547-0.174-0.776 0.174s-0.893 1.123-1.094 1.347c-0.201 0.231-0.401 0.26-0.747 0.087-0.346-0.174-1.461-0.537-2.785-1.713-1.030-0.918-1.726-2.048-1.927-2.394s-0.022-0.534 0.152-0.707c0.156-0.155 0.346-0.401 0.52-0.604 0.174-0.201 0.231-0.346 0.346-0.577 0.117-0.231 0.058-0.433-0.028-0.604-0.087-0.174-0.776-1.87-1.063-2.565-0.28-0.672-0.56-0.58-0.776-0.591-0.201-0.010-0.431-0.012-0.661-0.012s-0.604 0.087-0.92 0.433c-0.316 0.346-1.206 1.179-1.206 2.873s1.235 3.333 1.406 3.564c0.174 0.231 2.424 3.823 5.904 5.243 0.824 0.337 1.467 0.537 1.967 0.687 0.827 0.26 1.579 0.224 2.173 0.135 0.663-0.099 2.049-0.835 2.335-1.642 0.288-0.808 0.288-1.501 0.201-1.642-0.086-0.14-0.316-0.231-0.662-0.404z"/>
+    </svg>
+</a>
+
+<script>
+    // Wait for page to load
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        // Mobile menu toggle - Works on both click and touch
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (mobileMenuBtn && navLinks) {
+            // Use touchstart for better mobile response
+            mobileMenuBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                navLinks.classList.toggle('active');
+            }, { passive: false });
+            
+            // Also handle click for desktop
+            mobileMenuBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                navLinks.classList.toggle('active');
+            });
+        }
+
+        // Close mobile menu when clicking/touching a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('touchstart', () => {
+                if (navLinks) navLinks.classList.remove('active');
+            });
+            link.addEventListener('click', () => {
+                if (navLinks) navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll for anchor links - Mobile friendly
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (href && href !== '#') {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        // Close mobile menu if open
+                        if (navLinks) navLinks.classList.remove('active');
+                        
+                        // Smooth scroll
+                        setTimeout(() => {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }, 100);
+                    }
+                }
+            });
+        });
+
+    });
+
+    // Form submission handler - Works on all devices
+    function handleSubmit(event) {
+        event.preventDefault();
+        
+        const form = event.target;
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+        
+        // Add timestamp
+        data.timestamp = new Date().toISOString();
+        data.id = 'request_' + Date.now();
+        
+        try {
+            // Store submission in browser's localStorage
+            const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+            submissions.push(data);
+            localStorage.setItem('submissions', JSON.stringify(submissions));
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            if (successMessage) {
+                successMessage.style.display = 'block';
+                
+                // Reset form
+                form.reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            }
+            
+        } catch (error) {
+            alert('Thank you! Please contact us directly:
+```
+
+Email: mb.brandnest@gmail.com
+WhatsApp: +260766200999’);
+}
+}
+</script><script>
+// Mobile menu toggle
+function toggleMenu() {
+const navLinks = document.getElementById(‘navLinks’);
+navLinks.classList.toggle(‘active’);
+}
+
+```
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navLinks').classList.remove('active');
+        });
+    });
+
+    // Form submission handler
+    async function handleSubmit(event) {
+        event.preventDefault();
+        
+        const form = event.target;
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+        
+        // Add timestamp
+        data.timestamp = new Date().toISOString();
+        data.id = 'request_' + Date.now();
+        
+        try {
+            // Store submission in browser's localStorage (works on all browsers)
+            const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+            submissions.push(data);
+            localStorage.setItem('submissions', JSON.stringify(submissions));
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            // Reset form
+            form.reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+            
+            // Log for reference (you can set up email service later)
+            console.log('Form submission:', data);
+            console.log('Contact: mb.brandnest@gmail.com or WhatsApp: +260766200999');
+            
+        } catch (error) {
+            alert('Thank you! Please contact us directly:\n\nEmail: mb.brandnest@gmail.com\nWhatsApp: +260766200999');
+            console.error('Submission error:', error);
+        }
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Add scroll animation to sections
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.portfolio-item
+```
